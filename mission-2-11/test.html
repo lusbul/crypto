@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Діффі—Геллман: самоперевірка місії 2.11</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+[hidden]{display:none!important}
+.quiz-wrap{max-width:47rem;margin:auto;padding:1rem 1rem 3rem}
+.quiz-wrap h1{font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.12}
+.q{min-width:0;margin:1.25rem 0;border:1px solid #7198a4;border-radius:.85rem;padding:.8rem 1rem 1rem}
+.q legend{max-width:100%;padding:0 .4rem;line-height:1.45;font-weight:700}
+.option{display:flex;align-items:start;gap:.55rem;padding:.6rem .5rem;margin:.18rem 0;line-height:1.45;border-radius:.45rem;cursor:pointer}
+.option:hover,.option:has(input:checked){background:#65c7c22b}
+.option:focus-within,.quiz-wrap :focus-visible{outline:2px solid #7fccc9;outline-offset:3px}
+.option input[type=radio]{margin:.24rem 0 0;flex:none;width:1.1rem;height:1.1rem;accent-color:#21756f}
+.explanation,.quiz-result{border-inline-start:.25rem solid #7fccc9;padding:.55rem .7rem;margin:.65rem 0 .15rem}
+.explanation.try-again{border-color:#bf8d30}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.quiz-footer{margin-top:1rem}
+</style>
+</head>
+<body>
+<header><a href="index.html">← До місії 2.11</a><a href="../index.html#chapter-2">Маршрут курсу</a></header>
+<main class="quiz-wrap">
+<span class="eyebrow">Місія 2.11</span>
+<h1>Діффі—Геллман: самоперевірка</h1>
+<p>Оберіть одну відповідь у кожному з п’яти запитань. Після перевірки побачите результат і пояснення. Відповіді цього тесту нікуди не надсилаються.</p>
+<noscript><p>Увімкніть JavaScript, щоб перевірити результат у браузері.</p></noscript>
+<form id="dh-quiz">
+<fieldset class="q"><legend><b>1.</b> Що учасники передають відкрито в навчальній моделі?</legend>
+<label class="option"><input type="radio" name="q1" value="0" required><span>Параметри p, g та секретні показники a і b.</span></label>
+<label class="option"><input type="radio" name="q1" value="1" required><span>Параметри p, g та відкриті значення A і B.</span></label>
+<label class="option"><input type="radio" name="q1" value="2" required><span>Параметри p, g та готовий спільний секрет K.</span></label>
+<label class="option"><input type="radio" name="q1" value="3" required><span>Приватні показники a і b та відкриті A і B.</span></label>
+<p class="explanation" id="ex1" hidden></p>
+</fieldset>
+<fieldset class="q"><legend><b>2.</b> Для чого потрібен протокол Діффі—Геллмана?</legend>
+<label class="option"><input type="radio" name="q2" value="0" required><span>Щоб перевірити цілісність файла за відбитком.</span></label>
+<label class="option"><input type="radio" name="q2" value="1" required><span>Щоб підписати документ відкритим ключем.</span></label>
+<label class="option"><input type="radio" name="q2" value="2" required><span>Щоб узгодити секрет, не передаючи сам секрет.</span></label>
+<label class="option"><input type="radio" name="q2" value="3" required><span>Щоб безпосередньо зашифрувати текст листа.</span></label>
+<p class="explanation" id="ex2" hidden></p>
+</fieldset>
+<fieldset class="q"><legend><b>3.</b> У прикладі уроку p = 23, A = 8, B = 19. Аліса має a = 6, Боб має b = 15. Який спільний результат K?</legend>
+<label class="option"><input type="radio" name="q3" value="0" required><span>2</span></label>
+<label class="option"><input type="radio" name="q3" value="1" required><span>6</span></label>
+<label class="option"><input type="radio" name="q3" value="2" required><span>8</span></label>
+<label class="option"><input type="radio" name="q3" value="3" required><span>19</span></label>
+<p class="explanation" id="ex3" hidden></p>
+</fieldset>
+<fieldset class="q"><legend><b>4.</b> Чому обидва учасники отримують однакове K?</legend>
+<label class="option"><input type="radio" name="q4" value="0" required><span>Тому що їхні приватні показники мають збігатися.</span></label>
+<label class="option"><input type="radio" name="q4" value="1" required><span>Тому що K однакове для всіх, хто вибрав p і g.</span></label>
+<label class="option"><input type="radio" name="q4" value="2" required><span>Тому що хтось обчислює K і надсилає іншому.</span></label>
+<label class="option"><input type="radio" name="q4" value="3" required><span>Тому що обидва обчислюють g у степені a·b за модулем p.</span></label>
+<p class="explanation" id="ex4" hidden></p>
+</fieldset>
+<fieldset class="q"><legend><b>5.</b> Що додатково потрібне, щоб знати, з ким узгодили секрет?</legend>
+<label class="option"><input type="radio" name="q5" value="0" required><span>Використати іншу відкриту основу g.</span></label>
+<label class="option"><input type="radio" name="q5" value="1" required><span>Перевірити автентичність співрозмовника.</span></label>
+<label class="option"><input type="radio" name="q5" value="2" required><span>Передати спільний секрет для порівняння.</span></label>
+<label class="option"><input type="radio" name="q5" value="3" required><span>Використати однакові приватні показники.</span></label>
+<p class="explanation" id="ex5" hidden></p>
+</fieldset>
+
+<div class="actions"><button type="submit">Перевірити відповіді</button><button class="btn secondary" type="reset">Почати спочатку</button></div>
+<p id="quiz-result" class="quiz-result" role="status" tabindex="-1" hidden></p>
+</form>
+<p class="quiz-footer"><a class="btn" href="index.html#crypto-exit-ticket">Вихідний квиток: рефлексія й побажання</a></p>
+</main>
+<script>
+const quiz=document.getElementById('dh-quiz');
+const result=document.getElementById('quiz-result');
+const notes=[...quiz.querySelectorAll('.explanation')];
+const keys=[{"ok": 1, "answer": "Параметри p, g та відкриті значення A і B.", "why": "Значення p і g публічні. Аліса й Боб передають A і B, але не передають свої показники a, b або секрет K."}, {"ok": 2, "answer": "Щоб узгодити секрет, не передаючи сам секрет.", "why": "Діффі—Геллман узгоджує спільний секрет. Шифрування, перевірка цілісності й цифровий підпис виконують інші механізми."}, {"ok": 0, "answer": "2", "why": "Аліса обчислює 19⁶ mod 23, а Боб — 8¹⁵ mod 23. В обох випадках остача дорівнює 2."}, {"ok": 3, "answer": "Тому що обидва обчислюють g у степені a·b за модулем p.", "why": "Аліса підносить отримане B до степеня a, а Боб підносить A до степеня b. Це дає g у степені b·a та a·b, тож результати збігаються."}, {"ok": 1, "answer": "Перевірити автентичність співрозмовника.", "why": "Сам по собі обмін Діффі—Геллмана не підтверджує особу співрозмовника. У реальних протоколах обмін поєднують з автентифікацією."}];
+function score(answers, key) {
+  return key.map((item,index)=>String(item.ok)===answers[index]);
+}
+quiz.addEventListener('submit',event=>{
+  event.preventDefault();
+  const data=new FormData(quiz);
+  const answers=keys.map((_,i)=>data.get('q'+(i+1)));
+  const correct=score(answers,keys);
+  notes.forEach((p,i)=>{
+    p.hidden=false;
+    p.classList.toggle('correct',correct[i]);
+    p.classList.toggle('try-again',!correct[i]);
+    p.textContent=(correct[i]?'Правильно. ':'Правильна відповідь: '+keys[i].answer+' ')+keys[i].why;
+  });
+  const n=correct.filter(Boolean).length;
+  result.hidden=false;
+  result.textContent='Результат: '+n+' з '+keys.length+'. '+(n===keys.length?'Усі відповіді правильні.':'Перегляньте пояснення під запитаннями й за бажанням спробуйте ще раз.');
+  result.focus();
+});
+quiz.addEventListener('change',()=>{
+  result.hidden=true;
+  notes.forEach(p=>p.hidden=true);
+});
+quiz.addEventListener('reset',()=>{
+  result.hidden=true; result.textContent='';
+  notes.forEach(p=>{p.hidden=true; p.textContent='';});
+});
+</script></body></html>
