@@ -65,7 +65,7 @@
 <p class="explanation" id="ex5" hidden></p>
 </fieldset>
 
-<div class="actions"><button type="submit">Перевірити відповіді</button><button class="btn secondary" type="reset">Почати спочатку</button></div>
+<div class="actions"><button type="submit" disabled>Перевірити відповіді</button><button class="btn secondary" type="reset" disabled>Почати спочатку</button></div>
 <p id="quiz-result" class="quiz-result" role="status" tabindex="-1" hidden></p>
 </form>
 <p class="quiz-footer"><a class="btn" href="index.html#crypto-exit-ticket">Вихідний квиток: рефлексія й побажання</a></p>
@@ -102,4 +102,5 @@ quiz.addEventListener('reset',()=>{
   result.hidden=true; result.textContent='';
   notes.forEach(p=>{p.hidden=true; p.textContent='';});
 });
+quiz.querySelectorAll('button').forEach(button=>{button.disabled=false;});
 </script></body></html>
